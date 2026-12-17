@@ -19,7 +19,8 @@
   ],
   "exports": {
     ".": "./dist/index.js",
-    "./node": "./dist/node.js"
+    "./node": "./dist/node.js",
+    "./source/*.js": "./src/*.ts"
   },
   "bin": {
     "pdf-figures": "./dist/cli.js"
