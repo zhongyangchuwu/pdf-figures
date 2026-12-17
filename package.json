@@ -1,0 +1,38 @@
+{
+  "name": "@zotero-neo/pdf-figures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local figure and table extraction for scholarly PDFs",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhongyangchuwu/pdf-figures.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./node": "./dist/node.js"
+  },
+  "bin": {
+    "pdf-figures": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.7.284"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3"
+  }
+}
