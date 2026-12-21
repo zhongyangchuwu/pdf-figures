@@ -2,6 +2,10 @@
 
 Extract captioned figures and tables from scholarly PDFs on your machine. The TypeScript extraction engine is shared with [Zotero Neo](https://github.com/zhongyangchuwu/Zotero-Neo), but the Node CLI does not require Zotero.
 
+A bitmap embedded in a PDF may be only one panel of a figure. This extractor pairs the caption with the surrounding figure or table and returns both bounds, including when the body is drawn with vectors or text. Use it for in-reader navigation or to crop the source page yourself. In Zotero Neo it reuses the application's PDF.js; the Node CLI runs locally without a JVM, Python service, or model downloads.
+
+See the [figure and table benchmark](benchmark/README.md) for reproducible comparisons, known failure cases, and archived results from other extractors.
+
 ## Run the CLI
 
 Use Node.js 24 or newer:
