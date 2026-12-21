@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "description": "Provenance and selection notes for corpora C, D and E; PDFs are obtained separately and are not redistributed.",
+  "selectedDataset": {
+    "name": "PDFFigures2 Conference150 (CS-150)",
+    "datasetVersion": 2,
+    "repositoryCommit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "annotationSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/annotations.json",
+    "upstreamDocumentList": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/doc_ids.txt",
+    "formatSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/README.md",
+    "methodPaper": "https://doi.org/10.1145/2910896.2910904",
+    "repositoryLicense": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/LICENSE.txt",
+    "rights": "The upstream repository provides Apache-2.0 code licensing and distributes annotation records but not PDFs for copyright reasons. Each selected PDF carries its own author copyright notice; no blanket PDF reuse license is asserted. Captions quoted here are limited source excerpts.",
+    "labeling": "The dataset paper says annotators marked figure, table and caption boxes; marked rectangles were cropped to page foreground pixels. These published labels are independent of the extractor being evaluated here, although PDFFigures2 itself was evaluated on this dataset. Some captions are partial transcriptions and annotation tool components are not open source.",
+    "coordinates": "Upstream evaluation Figure.page is physical one-based; region_bb and caption_bb are top-left-origin boxes at 72 dpi, and this slice has 612 x 792 page boxes. Every selected PDF page has unrotated CropBox [0,0,612,792]. For either upstream box [l,t,r,b], pageIndex=page-1 and PDF user-space rectangle=[l,792-b,r,792-t]; decimals rounded to 0.01 pt. The region_bb produces rect (body) and caption_bb produces captionRect (caption), kept separate.",
+    "selection": "Purposive ICML 2010, 2013 and 2014 papers, chosen for available original PDFs, figures and tables, multiple objects on the same page, and composite panels; not a representative random sample. All published annotations on each selected page are included; unselected pages and unannotated or missed objects are outside scope. PDF identity was corroborated by selected caption text and page geometry, not historical upstream byte checksums.",
+    "documents": [
+      {
+        "id": "c-icml10_3",
+        "url": "https://icml.cc/Conferences/2010/papers/16.pdf",
+        "sha256": "71c86360b4672298bb70e83dd0359cc080f56711abed161f34b4ab7c04eba1af",
+        "selectedPhysicalPages1": [5, 7],
+        "objects": 5
+      },
+      {
+        "id": "c-icml10_4",
+        "url": "https://icml.cc/Conferences/2010/papers/175.pdf",
+        "sha256": "d8045d2534e6aa6349c66f7633078c86c1f4a4eabffed5e2f765e556eebbdc4c",
+        "selectedPhysicalPages1": [6, 7],
+        "objects": 7
+      },
+      {
+        "id": "c-icml10_5",
+        "url": "https://icml.cc/Conferences/2010/papers/227.pdf",
+        "sha256": "80ff40e0d7865d762680b4bbcce271f8ca045cb7236d4be57c44a43a1213d02a",
+        "selectedPhysicalPages1": [4, 5],
+        "objects": 5
+      },
+      {
+        "id": "c-icml10_8",
+        "url": "https://icml.cc/Conferences/2010/papers/238.pdf",
+        "sha256": "bb0d55dc5f7a156f56aaf5be31f16f5326c1eb1f22f3b43c953f0ac4e5603b76",
+        "selectedPhysicalPages1": [5, 6],
+        "objects": 6
+      },
+      {
+        "id": "c-icml13_2",
+        "url": "https://proceedings.mlr.press/v28/wang13f.pdf",
+        "sha256": "9c2fec72abba2629f6aa3164daffc2d3967bf260fe4d409da4c5f26a7f05f26a",
+        "selectedPhysicalPages1": [2, 8],
+        "objects": 4
+      },
+      {
+        "id": "c-icml13_3",
+        "url": "https://proceedings.mlr.press/v28/kadri13.pdf",
+        "sha256": "01003316b1b949b47db8f5d5d300bd9cac687693f9e331c883f546a2999ab200",
+        "selectedPhysicalPages1": [2, 8],
+        "objects": 3
+      },
+      {
+        "id": "c-icml13_4",
+        "url": "https://proceedings.mlr.press/v28/georgiev13.pdf",
+        "sha256": "85f3edc1b6b156fc56d2d87a9d86964be5f0658d277c96c2b22494ee3591c63d",
+        "selectedPhysicalPages1": [6, 7],
+        "objects": 5
+      },
+      {
+        "id": "c-icml13_6",
+        "url": "https://proceedings.mlr.press/v28/kim13.pdf",
+        "sha256": "185efd151e5991206a7dd50a1f36c0976f71e4367eb4ec038c907711cec16ea2",
+        "selectedPhysicalPages1": [2, 8],
+        "objects": 5
+      },
+      {
+        "id": "c-icml13_8",
+        "url": "https://proceedings.mlr.press/v28/bryan13.pdf",
+        "sha256": "fb60b5cea5a3f18de6a4e1ace58252296409db55faa7cc4769013974c4eb9dbd",
+        "selectedPhysicalPages1": [1, 8],
+        "objects": 4
+      },
+      {
+        "id": "c-icml14_9",
+        "url": "https://proceedings.mlr.press/v32/suna14.pdf",
+        "sha256": "7d4ef649618294cbdf79e1b5ff4a182d33432d8a5bc98c8311b51a135dbd3e5c",
+        "selectedPhysicalPages1": [5, 7],
+        "objects": 3
+      }
+    ],
+    "counts": {
+      "documents": 10,
+      "selectedPages": 20,
+      "figures": 30,
+      "tables": 17
+    }
+  },
+  "selectedValidationDataset": {
+    "name": "PDFFigures2 Conference150 (CS-150), corpus D",
+    "datasetVersion": 2,
+    "repositoryCommit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "annotationSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/annotations.json",
+    "annotationSha256": "1611797d9b07966d7df195e9aa4c8453e7142af221d4764568511dfe06a9aaf7",
+    "upstreamDocumentList": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/doc_ids.txt",
+    "documentListSha256": "20c904b99e00463a1fc682b0a920892abf55b5088d3b787bd8b835078e3f4b03",
+    "formatSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/README.md",
+    "methodPaper": "https://doi.org/10.1145/2910896.2910904",
+    "repositoryLicense": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/LICENSE.txt",
+    "rights": "The upstream repository provides Apache-2.0 code licensing and distributes annotations but not PDFs for copyright reasons. PDF rights and reuse permissions are individual to each paper; the code license is not a PDF reuse grant. Captions are limited source excerpts.",
+    "labeling": "Published Conference150 v2 human figure, table and caption boxes were foreground-cropped; these are upstream annotations independent of this extractor, not newly rechecked gold. PDFFigures2 itself was evaluated on this dataset. Caption transcriptions can be partial; annotation tool components are not open source.",
+    "coordinates": "Each selected PDF page is unrotated, with CropBox [0,0,612,792] pt. Upstream boxes [l,t,r,b] have top-left origin at their listed annotation DPI; scale s=72/dpi, pageIndex=page-1, and native PDF rectangle=[s*l,792-s*b,s*r,792-s*t], rounded to 0.01 pt. Body region_bb and caption_bb remain separate. icml10_1 annotations use 100 dpi; the other selected annotations use 72 dpi.",
+    "selection": "Frozen by upstream IDs, without inspecting extractor predictions: select ICML 2010 IDs 1, 2 and 6; ICML 2013 IDs 1 and 5; ICML 2014 ID 1; and NeurIPS IDs nips09_1, nips09_2, nips10_1, nips11_1, nips12_1 and nips13_1. These six ICML and six NeurIPS papers exclude every corpus C document. For each paper take its first two distinct physical pages with published figure/table annotations, or its only such page. Include every published annotation on selected pages. This is a deterministic purposive sample, not a representative random sample or a claim of completeness beyond upstream labels on selected pages.",
+    "identity": "Each PDF was fetched twice from its URL in corpus-d.json and the byte streams compared equal; SHA-256 there records current byte identity. Historical upstream PDF hashes were not provided. Title, selected caption text and page geometry corroborate association with the annotation, but do not prove historical byte identity. For icml10_1 Figure 1 mathematical text extraction differs in ordering; its caption was also inspected in page layout.",
+    "sourceAccess": "The twelve selected HTTPS source URLs returned HTTP 200 and supplied PDFs, with 10,481,078 PDF bytes in the retained copies. Historic upstream HTTP links were upgraded to HTTPS; the two JMLR links and one jmlr.org link use their proceedings.mlr.press equivalents. papers.nips.cc redirected to proceedings.neurips.cc; notably upstream ID nips12_1 redirects to a 2013 archive path while the title and selected captions match. No selected source was inaccessible. Raw annotations and document list are pinned at the repository revision; no archives were downloaded. Existing corpus C selection and exclusions remain unchanged.",
+    "documents": [
+      { "id": "d-icml10_1", "selectedPhysicalPages1": [4, 6], "objects": 4 },
+      { "id": "d-icml10_2", "selectedPhysicalPages1": [2, 6], "objects": 2 },
+      { "id": "d-icml10_6", "selectedPhysicalPages1": [6, 7], "objects": 3 },
+      { "id": "d-icml13_1", "selectedPhysicalPages1": [6, 8], "objects": 2 },
+      { "id": "d-icml13_5", "selectedPhysicalPages1": [8], "objects": 2 },
+      { "id": "d-icml14_1", "selectedPhysicalPages1": [7], "objects": 2 },
+      { "id": "d-nips09_1", "selectedPhysicalPages1": [4, 7], "objects": 4 },
+      { "id": "d-nips09_2", "selectedPhysicalPages1": [7, 8], "objects": 2 },
+      { "id": "d-nips10_1", "selectedPhysicalPages1": [2, 3], "objects": 2 },
+      { "id": "d-nips11_1", "selectedPhysicalPages1": [6, 8], "objects": 2 },
+      { "id": "d-nips12_1", "selectedPhysicalPages1": [3, 5], "objects": 2 },
+      { "id": "d-nips13_1", "selectedPhysicalPages1": [5, 6], "objects": 3 }
+    ],
+    "counts": { "documents": 12, "selectedPages": 22, "figures": 20, "tables": 10 }
+  },
+  "selectedIndependentDataset": {
+    "name": "PDFFigures2 Conference150 (CS-150), corpus E",
+    "datasetVersion": 2,
+    "repositoryCommit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
+    "annotationSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/annotations.json",
+    "annotationSha256": "1611797d9b07966d7df195e9aa4c8453e7142af221d4764568511dfe06a9aaf7",
+    "upstreamDocumentList": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/conference/doc_ids.txt",
+    "documentListSha256": "20c904b99e00463a1fc682b0a920892abf55b5088d3b787bd8b835078e3f4b03",
+    "formatSource": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/README.md",
+    "methodPaper": "https://doi.org/10.1145/2910896.2910904",
+    "repositoryLicense": "https://github.com/allenai/pdffigures2/blob/3d7ad46753d4a315cccd1c2bcab398380e88c534/LICENSE.txt",
+    "rights": "The upstream repository provides Apache-2.0 code licensing and distributes annotations but not PDFs for copyright reasons. Each paper has its own PDF rights and reuse terms; the code license is not a PDF reuse grant. Captions are limited source excerpts.",
+    "labeling": "Published Conference150 v2 human figure, table and caption boxes were foreground-cropped; these are upstream annotations independent of this extractor, not newly rechecked gold. PDFFigures2 itself was evaluated on this dataset. The upstream captions can be incomplete or include unrelated text; annotation tool components are not open source.",
+    "selection": "Before predictions, sort ICML and NeurIPS upstream IDs separately by numeric year and suffix, omit C/D identities, then take the first six eligible from each. Eligible papers have an accessible original proceedings PDF, matching caption/page geometry and at least two published objects across their first two distinct annotated physical pages, or their only annotated page. Include every published object on those pages. Selection is deterministic and non-random; no detector output was used. Unselected pages and objects missed upstream are outside scope.",
+    "exclusions": [
+      {
+        "ids": [
+          "icml10_1",
+          "icml10_2",
+          "icml10_3",
+          "icml10_4",
+          "icml10_5",
+          "icml10_6",
+          "icml10_8",
+          "nips09_1",
+          "nips09_2"
+        ],
+        "reason": "Already in corpus C or D."
+      },
+      {
+        "ids": ["icml11_1", "icml11_2"],
+        "reason": "No published objects on annotated pages; fewer than the two-check minimum."
+      }
+    ],
+    "coordinates": "Selected pages are unrotated with CropBox [0,0,612,792] pt except nips09_4 [0,0,595.27,841.82] and nips09_6 [0,0,595,842]. For upstream [l,t,r,b], scale s=72/dpi, pageIndex=page-1, and PDF rectangle=[cropLeft+s*l,cropTop-s*b,cropLeft+s*r,cropTop-s*t], rounded to 0.01 pt. Each selected label uses its actual listed DPI: 72.01672725080974 for nips09_4, 71.95630254997545 for nips09_6, and 72 for the others. Body region_bb and caption_bb remain separate; scaled published page dimensions agree with the CropBox within 2 pt.",
+    "identity": "Each selected HTTPS source was fetched twice, returned PDF bytes and HTTP 200, and the two byte streams were equal; corpus-e.json records SHA-256 and the selected HTTPS URL. The selected documents have distinct hashes and are disjoint from C/D by both upstream ID and SHA-256. Title, selected-page CropBox/rotation and caption text extracted from each published caption rectangle corroborate identity, but upstream supplied no historical PDF hashes. Mathematical tokens and line wrapping can differ. The published icml11_3 Figure 2 and Figure 3 captions interleave neighboring text, and icml11_4 Figure 1 includes diagram text; their boxes and upstream transcriptions are retained unchanged, not newly corrected gold.",
+    "sourceAccess": "The selected PDFs total 6,137,219 bytes. Original upstream URLs are listed in each corpus annotation; final URLs are recorded below. The three 2011 legacy HTTP sources were also fetched once and matched their corresponding HTTPS icml.cc/2011 official mirror byte-for-byte; direct HTTPS on the legacy host failed certificate hostname validation. Original NeurIPS HTTP URLs were upgraded to HTTPS and redirected to proceedings.neurips.cc. No PDF is redistributed in the repository.",
+    "documents": [
+      {
+        "id": "e-icml10_7",
+        "selectedPhysicalPages1": [5, 6],
+        "objects": 4,
+        "finalUrl": "https://icml.cc/Conferences/2010/papers/235.pdf"
+      },
+      {
+        "id": "e-icml10_9",
+        "selectedPhysicalPages1": [3, 6],
+        "objects": 2,
+        "finalUrl": "https://icml.cc/Conferences/2010/papers/247.pdf"
+      },
+      {
+        "id": "e-icml10_10",
+        "selectedPhysicalPages1": [2, 4],
+        "objects": 2,
+        "finalUrl": "https://icml.cc/Conferences/2010/papers/259.pdf"
+      },
+      {
+        "id": "e-icml11_3",
+        "selectedPhysicalPages1": [5, 6],
+        "objects": 3,
+        "finalUrl": "https://icml.cc/2011/papers/150_icmlpaper.pdf"
+      },
+      {
+        "id": "e-icml11_4",
+        "selectedPhysicalPages1": [3],
+        "objects": 2,
+        "finalUrl": "https://icml.cc/2011/papers/175_icmlpaper.pdf"
+      },
+      {
+        "id": "e-icml11_5",
+        "selectedPhysicalPages1": [6, 7],
+        "objects": 3,
+        "finalUrl": "https://icml.cc/2011/papers/176_icmlpaper.pdf"
+      },
+      {
+        "id": "e-nips09_3",
+        "selectedPhysicalPages1": [2, 5],
+        "objects": 3,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/e46de7e1bcaaced9a54f1e9d0d2f800d-Paper.pdf"
+      },
+      {
+        "id": "e-nips09_4",
+        "selectedPhysicalPages1": [3, 8],
+        "objects": 3,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/996a7fa078cc36c46d02f9af3bef918b-Paper.pdf"
+      },
+      {
+        "id": "e-nips09_5",
+        "selectedPhysicalPages1": [3, 4],
+        "objects": 2,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/f2217062e9a397a1dca429e7d70bc6ca-Paper.pdf"
+      },
+      {
+        "id": "e-nips09_6",
+        "selectedPhysicalPages1": [2, 4],
+        "objects": 2,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/389bc7bb1e1c2a5e7e147703232a88f6-Paper.pdf"
+      },
+      {
+        "id": "e-nips09_7",
+        "selectedPhysicalPages1": [2, 7],
+        "objects": 2,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/fc221309746013ac554571fbd180e1c8-Paper.pdf"
+      },
+      {
+        "id": "e-nips09_8",
+        "selectedPhysicalPages1": [7, 8],
+        "objects": 3,
+        "finalUrl": "https://proceedings.neurips.cc/paper_files/paper/2009/file/94f6d7e04a4d452035300f18b984988c-Paper.pdf"
+      }
+    ],
+    "counts": { "documents": 12, "selectedPages": 23, "figures": 24, "tables": 7 }
+  },
+  "otherDatasets": [
+    {
+      "name": "PDFFigures2 S2Sample (CS-Large)",
+      "version": 8,
+      "source": "https://github.com/allenai/pdffigures2/tree/3d7ad46753d4a315cccd1c2bcab398380e88c534/evaluation/datasets/s2",
+      "limitations": "Approximately half of pages, up to nine per paper, were annotated. An upstream Semantic Scholar S3 URL probed returned HTTP 403; it was not used."
+    },
+    {
+      "name": "SCI-3000",
+      "version": "1.2",
+      "source": "https://zenodo.org/records/8357124",
+      "limitations": "Record describes figure, table and caption boxes across 3000 PDFs and 34791 pages; each listed archive is 6.8 GB. No archive, labels, page associations, or PDFs were inspected; not used."
+    },
+    {
+      "name": "DocLayNet",
+      "version": "1.0.0",
+      "source": "https://github.com/DS4SD/DocLayNet",
+      "license": "https://github.com/DS4SD/DocLayNet/blob/main/LICENSE",
+      "limitations": "Public COCO region classes and single-page PDFs are documented, but the COCO per-region records do not supply explicit figure-to-caption pairing. Core and extra downloads are 28 GiB and 7.5 GiB respectively; not used."
+    }
+  ],
+  "exclusions": [
+    {
+      "document": "icml13_2",
+      "physicalPage1": 7,
+      "reason": "Upstream Table 3 region_bb overlaps caption_bb by about 1.44 pt vertically; excluded the entire page rather than assert that rectangle is body-only."
+    }
+  ]
+}
