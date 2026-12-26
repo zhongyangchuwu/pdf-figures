@@ -12,7 +12,7 @@ import {
 } from './geometry.js';
 import { graphicTextLabels, nativeGraphicLabelLinks } from './graphic-labels.js';
 import { ruledTableLinks } from './ruled-tables.js';
-import { addTableComponentLabels } from './table-membership.js';
+import { addTableComponentLabels, type TableTextEvidence } from './table-membership.js';
 import { tableTextGroups } from './unruled-tables.js';
 import type {
   ComponentLink,
@@ -119,6 +119,7 @@ function joinStructures(
   boxes: readonly LocalRuleRect[],
   labels: readonly ReadonlySet<Line>[],
   links: readonly ComponentLink[],
+  tables: readonly TableTextEvidence[],
 ): Graphic[] {
   const { parents, root } = componentParents(boxes.length);
   // A label bridging two painted branches joins their components, not arbitrary whitespace.
@@ -131,7 +132,11 @@ function joinStructures(
     }
   });
   for (const link of links) parents[root(link.to)] = root(link.from);
-  const structures = new Map<number, { rects: LocalRuleRect[]; labels: Set<Line> }>();
+  const structures = new Map<
+    number,
+    { rects: LocalRuleRect[]; labels: Set<Line>; ruleBounds?: LocalRuleRect | null }
+  >();
+  const firstTable = boxes.length - tables.length;
   boxes.forEach((rect, index) => {
     const key = root(index);
     let members = structures.get(key);
@@ -141,10 +146,17 @@ function joinStructures(
     }
     members.rects.push(rect);
     for (const line of labels[index]!) members.labels.add(line);
+    const table = tables[index - firstTable];
+    if (table?.ruleBounded) {
+      if (members.ruleBounds === undefined) members.ruleBounds = table.rect;
+      else if (members.ruleBounds?.some((edge, i) => edge !== table.rect[i]))
+        members.ruleBounds = null;
+    }
   });
-  return Array.from(structures.values(), ({ rects, labels }) => ({
+  return Array.from(structures.values(), ({ rects, labels, ruleBounds }) => ({
     rect: boundsOf(labels, (line) => line.rect, bounds(rects)),
     labels,
+    ...(ruleBounds && { ruleBounds }),
   }))
     .filter((graphic) => !pageLike(page, graphic.rect))
     .sort((a, b) => readingOrder(a.rect, b.rect))
@@ -177,8 +189,8 @@ export function graphicsFromPage(
   const labels = graphicTextLabels(boxes, connectors, layout, reserved, context);
   addTableComponentLabels(tables, groups, labels, layout, context);
   const links = nativeGraphicLabelLinks(groups, labels, layout, context);
-  links.push(...ruledTableLinks(boxes, labels, layout, context));
-  const graphics = joinStructures(page, boxes, labels, links);
+  links.push(...ruledTableLinks(boxes, labels, layout, context, tables));
+  const graphics = joinStructures(page, boxes, labels, links, tables);
   if (!links.length || !enabled || !layout.algorithmLeads.length) return graphics;
   // Horizontal rules only become complete authored panels after shared component assembly.
   const authored = algorithmPanelLabels(

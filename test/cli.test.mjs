@@ -43,3 +43,32 @@ test('reads a local PDF and returns separate figure and caption bounds', (t) => 
   assert.ok(figure.body.rect[1] > figure.caption.rect[3]);
   assert.ok(figure.body.rect[2] - figure.body.rect[0] >= 350);
 });
+
+test('keeps legacy end-of-options paths and does not fall back on unknown pipelines', (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'pdf-figures-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, '--example.pdf'), samplePdf());
+  const options = { cwd, encoding: 'utf8', timeout: 10_000 };
+  const native = spawnSync(process.execPath, [cli, '--', '--example.pdf'], options);
+  assert.ifError(native.error);
+  assert.equal(native.status, 0, native.stderr);
+  assert.equal(JSON.parse(native.stdout)[0].caption.text, 'Figure 1. Example result.');
+  const invalid = spawnSync(process.execPath, [cli, '--pipeline', 'unknown', '--', '--example.pdf'], options);
+  assert.ifError(invalid.error);
+  assert.equal(invalid.status, 1);
+  assert.equal(invalid.stdout, '');
+  assert.match(invalid.stderr, /^Usage:/u);
+});
+
+test('v4 fails explicitly when the requested visual model is missing', (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'pdf-figures-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  writeFileSync(join(cwd, 'example.pdf'), samplePdf());
+  const run = spawnSync(process.execPath, [
+    cli, '--pipeline', 'v4', '--model', 'missing.onnx', '--', 'example.pdf',
+  ], { cwd, encoding: 'utf8', timeout: 10_000 });
+  assert.ifError(run.error);
+  assert.equal(run.status, 1);
+  assert.equal(run.stdout, '');
+  assert.match(run.stderr, /pdf-figures:.*missing\.onnx/iu);
+});

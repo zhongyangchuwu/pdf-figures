@@ -67,6 +67,8 @@ export interface Caption {
 export interface Graphic {
   readonly index: number;
   readonly rect: LocalRuleRect;
+  /** Painted table boundary; it limits inferred text membership, not the native body parts. */
+  readonly ruleBounds?: LocalRuleRect;
   /** Text membership proved by local adjacency or repeated caption-bounded cells. */
   readonly labels: ReadonlySet<Line>;
 }

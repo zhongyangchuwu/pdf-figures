@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable figure and table judge input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "documents"],
+  "properties": {
+    "schema": { "const": 1 },
+    "documents": { "type": "array", "items": { "$ref": "#/$defs/document" } }
+  },
+  "$defs": {
+    "id": { "type": ["string", "integer"], "minLength": 1 },
+    "pageIndex": { "type": "integer", "minimum": 0 },
+    "kind": { "enum": ["figure", "table"] },
+    "rect": {
+      "description": "Unrotated PDF points: left, bottom, right, top; both extents must be positive.",
+      "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number" }
+    },
+    "box": { "anyOf": [{ "$ref": "#/$defs/rect" }, { "type": "null" }] },
+    "part": {
+      "type": "object", "additionalProperties": false, "required": ["page", "rect"],
+      "properties": { "page": { "$ref": "#/$defs/pageIndex" }, "rect": { "$ref": "#/$defs/rect" } }
+    },
+    "caption": {
+      "type": "object", "additionalProperties": false, "required": ["id", "parts"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+      }
+    },
+    "object": {
+      "type": "object", "additionalProperties": false, "required": ["id", "kind", "page", "body_parts", "captions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "kind": { "$ref": "#/$defs/kind" },
+        "page": { "$ref": "#/$defs/pageIndex" },
+        "body_parts": { "type": "array", "items": { "$ref": "#/$defs/part" } },
+        "captions": { "type": "array", "items": { "$ref": "#/$defs/caption" } }
+      }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false, "required": ["id", "pageIndex", "kind", "rect", "captionRect"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "pageIndex": { "$ref": "#/$defs/pageIndex" },
+        "kind": { "$ref": "#/$defs/kind" }, "rect": { "$ref": "#/$defs/box" }, "captionRect": { "$ref": "#/$defs/box" },
+        "label_kind": { "enum": ["human", "weak", "public", "agent_visual", "unspecified"] },
+        "manually_reviewed": { "type": "boolean" }
+      }
+    },
+    "page": {
+      "type": "object", "additionalProperties": false, "required": ["page", "status"],
+      "properties": {
+        "page": { "$ref": "#/$defs/pageIndex" }, "status": { "enum": ["ok", "empty", "error", "unobserved"] }
+      }
+    },
+    "document": {
+      "description": "Page states cover every physical page exactly once. Document IDs and each document's check IDs must be unique.",
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "page_count", "completePages", "checks", "pages", "objects", "unpaired_captions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "page_count": { "type": "integer", "minimum": 1 },
+        "completePages": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/pageIndex" } },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "pages": { "type": "array", "items": { "$ref": "#/$defs/page" } },
+        "objects": { "type": "array", "items": { "$ref": "#/$defs/object" } },
+        "unpaired_captions": { "type": "array", "items": { "$ref": "#/$defs/caption" } }
+      }
+    }
+  }
+}

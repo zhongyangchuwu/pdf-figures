@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "documents": [{
+    "id": "synthetic",
+    "page_count": 5,
+    "completePages": [0, 1, 2, 3],
+    "checks": [
+      { "id": "A", "pageIndex": 0, "kind": "figure", "rect": [0, 0, 10, 10], "captionRect": [0, 20, 10, 30] },
+      { "id": "B", "pageIndex": 0, "kind": "figure", "rect": [20, 0, 30, 10], "captionRect": [20, 20, 30, 30] },
+      { "id": "C", "pageIndex": 0, "kind": "table", "rect": [60, 0, 70, 10], "captionRect": [60, 20, 70, 30] },
+      { "id": "F", "pageIndex": 1, "kind": "figure", "rect": null, "captionRect": [0, 20, 10, 30] },
+      { "id": "T", "pageIndex": 1, "kind": "table", "rect": null, "captionRect": [0, 20, 10, 30] },
+      { "id": "D", "pageIndex": 3, "kind": "table", "rect": [0, 0, 10, 10], "captionRect": [0, 20, 10, 30] },
+      { "id": "E", "pageIndex": 4, "kind": "figure", "rect": [0, 0, 10, 10], "captionRect": [0, 20, 10, 30] }
+    ],
+    "pages": [
+      { "page": 0, "status": "ok" }, { "page": 1, "status": "ok" }, { "page": 2, "status": "empty" },
+      { "page": 3, "status": "error" }, { "page": 4, "status": "ok" }
+    ],
+    "objects": [
+      { "id": "first", "kind": "figure", "page": 0,
+        "body_parts": [{ "page": 0, "rect": [0, 0, 4, 10] }, { "page": 0, "rect": [6, 0, 10, 10] }],
+        "captions": [{ "id": "swapped-B", "parts": [{ "page": 0, "rect": [20, 20, 30, 30] }] }] },
+      { "id": "second", "kind": "figure", "page": 0, "body_parts": [{ "page": 0, "rect": [20, 0, 30, 10] }],
+        "captions": [{ "id": "swapped-A", "parts": [{ "page": 0, "rect": [0, 20, 10, 30] }] }] },
+      { "id": "half", "kind": "table", "page": 0, "body_parts": [{ "page": 0, "rect": [60, 0, 65, 10] }],
+        "captions": [{ "id": "whole", "parts": [{ "page": 0, "rect": [60, 20, 70, 30] }] }] },
+      { "id": "typed", "kind": "figure", "page": 1, "body_parts": [],
+        "captions": [{ "id": "typed-half", "parts": [{ "page": 1, "rect": [0, 20, 5, 30] }] }] },
+      { "id": "cross-page", "kind": "table", "page": 1, "body_parts": [{ "page": 1, "rect": [35, 0, 45, 10] }],
+        "captions": [{ "id": "next-page", "parts": [{ "page": 2, "rect": [35, 20, 45, 30] }] }] },
+      { "id": "failed", "kind": "table", "page": 3, "body_parts": [{ "page": 3, "rect": [0, 0, 10, 10] }],
+        "captions": [{ "id": "withheld", "parts": [{ "page": 3, "rect": [0, 20, 10, 30] }] }] },
+      { "id": "sparse-positive", "kind": "figure", "page": 4, "body_parts": [{ "page": 4, "rect": [0, 0, 10, 10] }],
+        "captions": [{ "id": "exact", "parts": [{ "page": 4, "rect": [0, 20, 10, 30] }] }] }
+    ],
+    "unpaired_captions": [
+      { "id": "free", "parts": [{ "page": 1, "rect": [0, 20, 10, 30] }] },
+      { "id": "unjudged", "parts": [{ "page": 4, "rect": [20, 20, 30, 30] }] }
+    ]
+  }]
+}
