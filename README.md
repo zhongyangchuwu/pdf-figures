@@ -26,7 +26,7 @@ Input is a local PDF with an extractable text layer. The extractor does not run 
 
 ### Opt-in detection v4.3.0
 
-The v4 CPU engine uses PDF.js Canvas and ONNX Runtime locally. It does not run Python, Poppler, or a remote service. After building, obtain an unmodified official Zotero Figure v1.0.9 XPI and prepare its pinned DocLayout-YOLO Q8 weights:
+The v4 CPU engine uses PDF.js Canvas and ONNX Runtime locally. It does not run Python, Poppler, or a remote service. After building, obtain the unmodified [Zotero Figure v1.0.9 XPI](https://github.com/MuiseDestiny/zotero-figure/releases/tag/v1.0.9) and prepare its pinned DocLayout-YOLO Q8 weights:
 
 ```bash
 npm run v4:prepare -- zotero-figure-v1.0.9.xpi
@@ -82,13 +82,15 @@ export function scan(bytes, signal, onProgress) {
 }
 ```
 
+`modelUrl` can point to the model beside your application or to a custom URL accessible to its worker. If it is cross-origin, the server must permit that fetch. The browser checks the same pinned model SHA-256 as the Node engine.
+
 Pass a `Uint8Array`; the caller keeps its bytes. Each page, even an empty one, produces `{ page, totalPages, partialItems }`. Append these per-page snapshots, then replace them with the returned index for final mentions, repeated labels and continued legends. Abort the associated `AbortController` to stop the scan. `indexPdf` owns the PDF and inference workers, rejects with the caller's abort reason and releases the workers even during a synchronous WASM run.
 
 `concurrency` sets the maximum number of threads in a single ONNX session, not the number of sessions or pages. The default is `1`; `2` requires cross-origin isolation and shared memory, otherwise the engine uses one thread. `warmUp` defaults to `true` and opens the model alongside the PDF, without a dummy forward. Set it to `false` to wait for the PDF to open first. The bundled loader caps linear memory at 2,141 WASM pages (133.8125 MiB). An external `wasmModuleUrl` replaces that loader.
 
 For Zotero-Neo-reader, run `npm run engine:replace -- ../pdf-figures/build/v43/engine-browser.zip <verified-sha256>` in the reader checkout, then rebuild the add-on. A host supplying its own detector to `analyzeDocument` controls its own session and prefetch. Replacing the engine ZIP alone does not change the host's thread setting.
 
-For the original local release workspace, `npm run v43:verify` re-scores frozen results and checks archives and audit artifacts without re-running blind inference. It needs the original pinned Node 26.15.1 binary and compiled tree as well as local evidence; a fresh checkout or a downloaded public dataset alone cannot reproduce that exact verification. See [benchmark verification](benchmark/README.md#verify-frozen-local-evidence).
+For the original local release workspace, `npm run v43:verify` re-scores frozen results and checks archives and audit artifacts without re-running blind inference. It needs the original pinned Node 26.15.1 binary, compiled tree and local evidence; a fresh checkout is not enough. See [benchmark verification](benchmark/README.md#verify-frozen-local-evidence).
 
 | Dataset | Frozen result | Scope |
 | --- | --- | --- |
@@ -100,7 +102,7 @@ For the original local release workspace, `npm run v43:verify` re-scores frozen 
 
 The [benchmark protocol](benchmark/README.md#v430-results-and-scope) gives the denominators, evidence boundaries and verification commands.
 
-The intended release branch is `release/pdf-figures-v4.3`; the package is not published to npm. To use it in another project, build it, run `npm pack`, and install the resulting archive. The separately staged Hugging Face dataset is not published; its link is pending publication. See the [distribution guide](docs/distribution.md).
+The package is not published to npm. To use it in another project, build it, run `npm pack`, and install the archive. Evaluation corpora and experiment archives stay local. The repository provides [anonymous results, evaluation tools and source manifests](benchmark/README.md).
 
 ## License
 

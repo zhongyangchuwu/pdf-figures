@@ -26,7 +26,7 @@ From the repository root, the following read-only archive check uses the existin
 sha256sum --quiet -c build/v42/baseline/frozen-archives.sha256
 ```
 
-In the original local release workspace, run the exact pinned Node 26.15.1 binary with the original compiled tree, dependencies, model, archives, browser package, receipts and private review evidence present:
+In the original Linux release workspace with Bubblewrap installed, use the pinned Node 26.15.1 binary with the original compiled tree, dependencies, model, archives, browser package, receipts and private review evidence present:
 
 ```sh
 npm run v43:verify
@@ -34,14 +34,7 @@ npm run v43:verify
 
 The verification re-scores frozen outputs and checks package and audit evidence without re-running blind inference. It fingerprints the runtime binary and compiled tree, so another Node installation or a fresh checkout alone is not equivalent. The local report is `build/v4.3-audit/index.html`. A reproducible measurement can still fail a detection threshold.
 
-The separately staged Hugging Face dataset is **not published**; dataset link: pending publication. Once an owner/dataset is available, download to the default `build/hf-public` or supply a destination; the supplied script validates `SHA256SUMS.txt`:
-
-```sh
-scripts/download-hf.sh owner/dataset
-scripts/download-hf.sh owner/dataset build/hf-public
-```
-
-This download is not a substitute for the original private workspace or its exact v4.3 verification. See the [distribution guide](../docs/distribution.md) and [figure lab](../docs/lab.md) for data boundaries. No dataset upload is performed by these commands.
+Evaluation corpora and experiment archives stay local. The repository provides anonymous [benchmark statistics](adoption/README.md), [scoring tools](../docs/lab.md) and [source manifests](history/). These do not replace the original evidence required by the frozen verifier.
 
 For the older v4.1 audit, `npm run v41:verify` checks the original local workspace and does not run inference. The historical crop judge uses Poppler; v4 extraction and browser inference do not require it.
 

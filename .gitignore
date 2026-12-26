@@ -42,5 +42,4 @@ coverage/
 *.tar.*
 *.7z
 *.age
-pdf-figures-hf-staging/
 pdf-figures-release-local/
