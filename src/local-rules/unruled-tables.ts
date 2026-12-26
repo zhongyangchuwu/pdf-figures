@@ -10,6 +10,8 @@ import {
   union,
   width,
 } from './geometry.js';
+import { ruledTableTextGroups } from './ruled-tables.js';
+import type { TableTextEvidence } from './table-membership.js';
 import { proseLine, textLines } from './text.js';
 import type {
   Line,
@@ -17,7 +19,6 @@ import type {
   LocalRuleRect,
   PageTextLayout,
   RuleContext,
-  TextEvidence,
 } from './types.js';
 
 /**
@@ -27,13 +28,15 @@ import type {
  * repeated cells, not the rules alone, must still prove its rows and columns.
  */
 export function tableTextGroups(
-  { lines, captions, barriers, unit, leading }: PageTextLayout,
+  layout: PageTextLayout,
   graphics: readonly LocalRuleRect[],
   context: RuleContext,
-): TextEvidence[] {
-  const { minRows, minColumns, enabled } = context.profile.rules.unruledTables;
-  if (!enabled) return [];
+): TableTextEvidence[] {
+  const { lines, captions, barriers, unit, leading } = layout;
   if (!captions.some((caption) => caption.identity.kind === 'table')) return [];
+  const groups = ruledTableTextGroups(graphics, layout, context);
+  const { minRows, minColumns, enabled } = context.profile.rules.unruledTables;
+  if (!enabled) return groups;
   const cells = textLines(
     lines.flatMap((line) => line.chunks.filter((chunk) => chunk.fontSize >= unit * 0.85)),
     unit,
@@ -42,7 +45,6 @@ export function tableTextGroups(
   const paragraphLines = lines.filter((line) => barriers.has(line) || proseLine(line, unit));
   const chunkLines = new Map<LocalFigureText, Line>();
   for (const line of lines) for (const chunk of line.chunks) chunkLines.set(chunk, line);
-  const groups: TextEvidence[] = [];
   for (const caption of captions) {
     if (caption.identity.kind !== 'table') continue;
     let left = caption.rect[0] - unit * 3;
@@ -212,8 +214,21 @@ export function tableTextGroups(
         context.trace?.('unruledTables', 'rejected', 'prose-barrier', rect);
         continue;
       }
+      rect = boundsOf(labels, (line) => line.rect, rect);
+      // A whitespace grid that shares table rows cannot bridge a proved outer rule
+      // into a neighboring column. Discard the contradicted proposal before banding.
+      if (
+        groups.some((table) => {
+          if (!table.ruleBounded || contains(table.rect, rect)) return false;
+          for (const line of labels) if (table.labels.has(line)) return true;
+          return false;
+        })
+      ) {
+        context.trace?.('unruledTables', 'rejected', 'crosses-proved-table-boundary', rect);
+        continue;
+      }
       context.trace?.('unruledTables', 'accepted', 'caption-bounded-cells', rect);
-      groups.push({ rect: boundsOf(labels, (line) => line.rect, rect), labels });
+      groups.push({ rect, labels });
     }
   }
   return groups;
