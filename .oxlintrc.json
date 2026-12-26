@@ -1,0 +1,41 @@
+{
+  "categories": { "correctness": "error" },
+  "overrides": [
+    {
+      "files": [
+        "benchmark/detection-blind2/observe.mjs",
+        "benchmark/detection-v3/score.mjs",
+        "benchmark/detection-v3/visual.mjs",
+        "benchmark/detection-v4/audit.mjs",
+        "benchmark/detection-v41/ablation-score.mjs",
+        "benchmark/detection-v42/audit.mjs",
+        "benchmark/detection-v42/edges.mjs",
+        "benchmark/detection-v43/audit.mjs",
+        "benchmark/zotero-figure/instrument/observe.js",
+        "benchmark/zotero-figure/runner/bootstrap.js"
+      ],
+      "rules": { "no-unused-vars": "off" }
+    },
+    {
+      "files": [
+        "benchmark/detection-audit/blind-evidence.mjs",
+        "benchmark/zotero-figure/score/plugin.mjs",
+        "src/v3/admission.ts",
+        "src/v3/caption-label.ts"
+      ],
+      "rules": { "no-useless-escape": "off" }
+    },
+    {
+      "files": ["src/v4/raster-budget.ts", "src/v4/mentions.ts"],
+      "rules": { "no-control-regex": "off" }
+    },
+    {
+      "files": ["benchmark/detection-v4/blind-final.mjs"],
+      "rules": { "unicorn/no-new-array": "off" }
+    },
+    {
+      "files": ["benchmark/zotero-figure/runner/bootstrap.js"],
+      "rules": { "unicorn/prefer-string-starts-ends-with": "off" }
+    }
+  ]
+}

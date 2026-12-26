@@ -23,4 +23,6 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run build
+      - name: Test the standalone checkout
+        run: node --test "test/*.test.mjs" benchmark/lab/score.test.mjs benchmark/zotero-figure/score/projection.test.mjs
