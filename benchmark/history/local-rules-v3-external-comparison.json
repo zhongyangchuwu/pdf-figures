@@ -30,8 +30,8 @@
       "version": "0.4.0",
       "expectedVersion": "0.4.0",
       "commit": "dc0f41a04986011faadb6a8e81046041d87d5806",
-      "sourcePath": "/home/han/.omp/experiments/neo-figure-compare.ykIij7/rules/source",
-      "sourceVersionEvidence": "/home/han/.omp/experiments/neo-figure-compare.ykIij7/rules/source/pyproject.toml",
+      "sourcePath": "build/history/neo-figure-compare/rules/source",
+      "sourceVersionEvidence": "build/history/neo-figure-compare/rules/source/pyproject.toml",
       "runtime": {
         "python": "3.12.12 (main, Feb 12 2026, 00:42:14) [Clang 21.1.4 ]",
         "PyMuPDF": "1.28.2",
@@ -70,10 +70,10 @@
       "version": "source commit",
       "commit": "3d7ad46753d4a315cccd1c2bcab398380e88c534",
       "runtime": {
-        "javaPath": "/home/han/.omp/experiments/neo-external-figures.ps6K4S/pdffigures2/restored-v1/jre/bin/java",
+        "javaPath": "build/history/neo-external-figures/pdffigures2/restored-v1/jre/bin/java",
         "javaVersion": "openjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)",
         "javaVersionExitCode": 0,
-        "jarPath": "/home/han/.omp/experiments/neo-figure-compare.ykIij7/classical/pdffigures2.jar",
+        "jarPath": "build/history/neo-figure-compare/classical/pdffigures2.jar",
         "jarSha256": "ec25fd2090c4cabeb955bf87c9b79bc81a1489b30905c0e949ac03e8e1ba1649",
         "vendor": "Eclipse Adoptium",
         "archiveUrl": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21%2B9/OpenJDK17U-jre_x64_linux_hotspot_17.0.21_9.tar.gz",
@@ -83,7 +83,7 @@
       },
       "parameters": {
         "cli": "-q -t 1 -c -d <document-dir>/ -s <document-dir>/stats.json <full-pdf>",
-        "jvm": "-XX:ActiveProcessorCount=2 -Xmx2g -Duser.home=/home/han/.omp/experiments/neo-external-figures.ps6K4S/pdffigures2/restored-v1",
+        "jvm": "-XX:ActiveProcessorCount=2 -Xmx2g -Duser.home=build/history/neo-external-figures/pdffigures2/restored-v1",
         "noImages": true,
         "timeoutSecondsPerDocument": 90,
         "wholeRunBoundSeconds": 900,

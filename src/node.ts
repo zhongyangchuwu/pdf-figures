@@ -1,17 +1,10 @@
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { pdfAssets } from './pdf-assets.js';
 import { getDocument, OPS, VerbosityLevel } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { documentRect } from './contracts.js';
 import { extractPageFigures, type PdfFigure } from './index.js';
 import { mayContainDocumentCaption } from './local-rules/caption-identity.js';
 import { pdfFigureGeometry } from './pdf-figure-geometry.js';
-
-const pdfjsEntry = import.meta.resolve('pdfjs-dist/legacy/build/pdf.mjs');
-
-function assetDirectory(name: string): string {
-  // The Node binary-data factory reads filesystem paths, not file URLs.
-  return fileURLToPath(new URL(`../../${name}/`, pdfjsEntry)).replace(/[\\/]$/u, '') + '/';
-}
 
 function* textChunks(items: readonly object[]): Iterable<string> {
   for (const item of items) {
@@ -32,11 +25,7 @@ export async function extractPdfFigures(
   const task = getDocument({
     // PDF.js takes ownership of the bytes and rejects Node Buffers.
     data: new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength),
-    cMapUrl: assetDirectory('cmaps'),
-    cMapPacked: true,
-    standardFontDataUrl: assetDirectory('standard_fonts'),
-    wasmUrl: assetDirectory('wasm'),
-    disableFontFace: true,
+    ...pdfAssets,
     verbosity: VerbosityLevel.ERRORS,
   });
 

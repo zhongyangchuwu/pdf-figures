@@ -1,0 +1,13 @@
+{
+  "manifest_version": 2,
+  "name": "Offline PDF Figure benchmark driver",
+  "version": "1.0",
+  "applications": {
+    "zotero": {
+      "id": "offline-figure-bench@local.invalid",
+      "update_url": "https://127.0.0.1:9/offline-driver-unsupported-updates.json",
+      "strict_min_version": "9.0.3",
+      "strict_max_version": "9.0.3"
+    }
+  }
+}

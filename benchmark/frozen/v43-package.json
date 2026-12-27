@@ -1,0 +1,54 @@
+{
+  "name": "@zotero-neo/pdf-figures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local figure and table extraction for scholarly PDFs",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhongyangchuwu/pdf-figures.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./node": "./dist/node.js",
+    "./v4": "./dist/v4/index.js",
+    "./v4/node": "./dist/v4/node.js",
+    "./source/*.js": "./src/*.ts"
+  },
+  "bin": {
+    "pdf-figures": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "v4:prepare": "node benchmark/detection-v4/prepare.mjs",
+    "v4:verify": "node benchmark/detection-v4/audit.mjs verify",
+    "v43:browser": "npm run build && node benchmark/detection-v43/release.mjs package",
+    "v43:verify": "node benchmark/detection-v43/audit.mjs verify",
+    "v42:browser": "npm run build && node benchmark/detection-v42/package-browser.mjs",
+    "v42:verify": "node benchmark/detection-v42/audit.mjs verify",
+    "v42:reader": "node benchmark/detection-v42/reader.mjs",
+    "v41:verify": "node benchmark/detection-v41/audit.mjs verify",
+    "test": "npm run build && node --test"
+  },
+  "dependencies": {
+    "jpeg-skryba": "0.5.0",
+    "onnxruntime-node": "1.26.0",
+    "onnxruntime-web": "1.26.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.7.284"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "adm-zip": "0.5.18",
+    "typescript": "5.9.3"
+  }
+}

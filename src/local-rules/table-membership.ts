@@ -17,6 +17,11 @@ import type {
   TextEvidence,
 } from './types.js';
 
+export interface TableTextEvidence extends TextEvidence {
+  /** The native outer rules are a limit, not evidence for adding another separator nearby. */
+  readonly ruleBounded?: true;
+}
+
 /** Painted members are top-down: join aligned vertical strokes without spanning a missing run. */
 function hasVerticalSpan(
   members: readonly LocalRuleRect[],
@@ -46,9 +51,17 @@ function hasVerticalSpan(
   return false;
 }
 
+function addBoundedLabels(target: Set<Line>, table: TableTextEvidence): void {
+  // The graphic label pass can attach a nearby footer to the closing rule before
+  // table assembly. Only proved cell text may extend past a native edge.
+  for (const line of target)
+    if (!contains(table.rect, line.rect) && !table.labels.has(line)) target.delete(line);
+  for (const line of table.labels) target.add(line);
+}
+
 /** Table evidence independently licenses compatible separators, then joins their labels. */
 export function addTableComponentLabels(
-  tables: readonly TextEvidence[],
+  tables: readonly TableTextEvidence[],
   groups: readonly PaintedComponent[],
   labels: readonly Set<Line>[],
   layout: PageTextLayout,
@@ -56,6 +69,13 @@ export function addTableComponentLabels(
 ): void {
   const { captions, barrierLines, unit, leading } = layout;
   tables.forEach((table, index) => {
+    if (table.ruleBounded) {
+      addBoundedLabels(labels[groups.length + index]!, table);
+      groups.forEach((group, graphicIndex) => {
+        if (contains(table.rect, group.rect)) addBoundedLabels(labels[graphicIndex]!, table);
+      });
+      return;
+    }
     for (const line of table.labels) labels[groups.length + index]!.add(line);
     groups.forEach((group, graphicIndex) => {
       const r = group.rect;

@@ -1,0 +1,1386 @@
+{
+  "pages": {
+    "native": {
+      "total": 33,
+      "reviewed": 33,
+      "emitted_objects": 32,
+      "verified_pngs": 0,
+      "viewed_pngs": 0,
+      "extra_real": 0,
+      "false_objects": 0,
+      "duplicates": 0,
+      "unresolved_objects": 0,
+      "false_captions": 3,
+      "false_links": 2,
+      "formula_pngs": 0,
+      "duplicate_figures_tables": 0,
+      "negative_pages": 3,
+      "negative_reviewed": 3,
+      "negative_object_emission": 0,
+      "negative_false_objects": 0,
+      "negative_false_captions": 1,
+      "negative_false_links": 0,
+      "negative_no_output": 2
+    },
+    "plugin": {
+      "total": 33,
+      "reviewed": 33,
+      "emitted_objects": 75,
+      "verified_pngs": 75,
+      "viewed_pngs": 75,
+      "extra_real": 21,
+      "false_objects": 0,
+      "duplicates": 10,
+      "unresolved_objects": 0,
+      "false_captions": 0,
+      "false_links": 0,
+      "formula_pngs": 26,
+      "duplicate_figures_tables": 5,
+      "negative_pages": 3,
+      "negative_reviewed": 3,
+      "negative_object_emission": 0,
+      "negative_false_objects": 0,
+      "negative_false_captions": 0,
+      "negative_false_links": 0,
+      "negative_no_output": 3
+    }
+  },
+  "targets": {
+    "all": {
+      "targets": 47,
+      "native": {
+        "body": {
+          "intact": 23,
+          "loss": 8,
+          "no_body": 15,
+          "unresolved": 1
+        },
+        "caption_visual": {
+          "complete": 13,
+          "loss": 23,
+          "not_emitted": 9,
+          "unavailable": 0,
+          "unresolved": 2
+        },
+        "caption_text": {
+          "no_substantive_loss": 1,
+          "exact": 0,
+          "loss": 23,
+          "not_disclosed": 9,
+          "unresolved": 14
+        },
+        "link": {
+          "correct": 30,
+          "wrong_link": 2,
+          "wrong_type": 0,
+          "unpaired": 6,
+          "not_emitted": 9,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 36,
+          "no": 11,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_rows": 2,
+          "caption_truncated": 10,
+          "missing_panels": 3,
+          "caption_missing_language": 11,
+          "missing_legend_axis": 2,
+          "wrong_link": 2,
+          "caption_intrusion": 1
+        },
+        "caption_visual_basis": {
+          "box": 38,
+          "none": 9
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 42,
+          "loss": 2,
+          "no_body": 3,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 27,
+          "loss": 17,
+          "not_emitted": 3,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 26,
+          "exact": 0,
+          "loss": 18,
+          "not_disclosed": 3,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 44,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 3,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 24,
+          "no": 23,
+          "unresolved": 0
+        },
+        "issues": {
+          "body_intrusion": 5,
+          "missing_legend_axis": 1,
+          "missing_title": 1,
+          "caption_text_corruption": 6,
+          "duplicate": 4,
+          "caption_missing_language": 15,
+          "caption_truncated": 5,
+          "independent_note_in_body": 3
+        },
+        "caption_visual_basis": {
+          "box": 44,
+          "none": 3
+        },
+        "complete_same_output": 23
+      },
+      "body": {
+        "retained": 21,
+        "lost": 2,
+        "recovered": 20,
+        "both_below": 3,
+        "unresolved": 1
+      },
+      "caption_visual": {
+        "retained": 13,
+        "lost": 0,
+        "recovered": 12,
+        "both_below": 20,
+        "unresolved": 2
+      },
+      "caption_text": {
+        "retained": 1,
+        "lost": 0,
+        "recovered": 11,
+        "both_below": 21,
+        "unresolved": 14
+      },
+      "link": {
+        "retained": 30,
+        "lost": 0,
+        "recovered": 14,
+        "both_below": 3,
+        "unresolved": 0
+      }
+    },
+    "figure": {
+      "targets": 25,
+      "native": {
+        "body": {
+          "intact": 12,
+          "loss": 6,
+          "no_body": 6,
+          "unresolved": 1
+        },
+        "caption_visual": {
+          "complete": 5,
+          "loss": 14,
+          "not_emitted": 4,
+          "unavailable": 0,
+          "unresolved": 2
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 14,
+          "not_disclosed": 4,
+          "unresolved": 7
+        },
+        "link": {
+          "correct": 17,
+          "wrong_link": 2,
+          "wrong_type": 0,
+          "unpaired": 2,
+          "not_emitted": 4,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 21,
+          "no": 4,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_truncated": 6,
+          "missing_panels": 3,
+          "missing_legend_axis": 2,
+          "caption_missing_language": 6,
+          "wrong_link": 2,
+          "caption_intrusion": 1
+        },
+        "caption_visual_basis": {
+          "box": 21,
+          "none": 4
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 23,
+          "loss": 2,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 15,
+          "loss": 10,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 14,
+          "exact": 0,
+          "loss": 11,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 25,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 13,
+          "no": 12,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_legend_axis": 1,
+          "missing_title": 1,
+          "caption_text_corruption": 1,
+          "duplicate": 4,
+          "caption_missing_language": 9,
+          "body_intrusion": 1,
+          "caption_truncated": 2
+        },
+        "caption_visual_basis": {
+          "box": 25
+        },
+        "complete_same_output": 12
+      },
+      "body": {
+        "retained": 10,
+        "lost": 2,
+        "recovered": 12,
+        "both_below": 0,
+        "unresolved": 1
+      },
+      "caption_visual": {
+        "retained": 5,
+        "lost": 0,
+        "recovered": 8,
+        "both_below": 10,
+        "unresolved": 2
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 7,
+        "both_below": 11,
+        "unresolved": 7
+      },
+      "link": {
+        "retained": 17,
+        "lost": 0,
+        "recovered": 8,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    },
+    "table": {
+      "targets": 22,
+      "native": {
+        "body": {
+          "intact": 11,
+          "loss": 2,
+          "no_body": 9,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 8,
+          "loss": 9,
+          "not_emitted": 5,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 1,
+          "exact": 0,
+          "loss": 9,
+          "not_disclosed": 5,
+          "unresolved": 7
+        },
+        "link": {
+          "correct": 13,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 4,
+          "not_emitted": 5,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 15,
+          "no": 7,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_rows": 2,
+          "caption_truncated": 4,
+          "caption_missing_language": 5
+        },
+        "caption_visual_basis": {
+          "box": 17,
+          "none": 5
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 19,
+          "loss": 0,
+          "no_body": 3,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 12,
+          "loss": 7,
+          "not_emitted": 3,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 12,
+          "exact": 0,
+          "loss": 7,
+          "not_disclosed": 3,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 19,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 3,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 11,
+          "no": 11,
+          "unresolved": 0
+        },
+        "issues": {
+          "body_intrusion": 4,
+          "caption_truncated": 3,
+          "caption_missing_language": 6,
+          "caption_text_corruption": 5,
+          "independent_note_in_body": 3
+        },
+        "caption_visual_basis": {
+          "box": 19,
+          "none": 3
+        },
+        "complete_same_output": 11
+      },
+      "body": {
+        "retained": 11,
+        "lost": 0,
+        "recovered": 8,
+        "both_below": 3,
+        "unresolved": 0
+      },
+      "caption_visual": {
+        "retained": 8,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 10,
+        "unresolved": 0
+      },
+      "caption_text": {
+        "retained": 1,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 10,
+        "unresolved": 7
+      },
+      "link": {
+        "retained": 13,
+        "lost": 0,
+        "recovered": 6,
+        "both_below": 3,
+        "unresolved": 0
+      }
+    },
+    "complex": {
+      "targets": 22,
+      "native": {
+        "body": {
+          "intact": 11,
+          "loss": 2,
+          "no_body": 9,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 8,
+          "loss": 9,
+          "not_emitted": 5,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 1,
+          "exact": 0,
+          "loss": 9,
+          "not_disclosed": 5,
+          "unresolved": 7
+        },
+        "link": {
+          "correct": 13,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 4,
+          "not_emitted": 5,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 15,
+          "no": 7,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_rows": 2,
+          "caption_truncated": 4,
+          "caption_missing_language": 5
+        },
+        "caption_visual_basis": {
+          "box": 17,
+          "none": 5
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 19,
+          "loss": 0,
+          "no_body": 3,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 12,
+          "loss": 7,
+          "not_emitted": 3,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 12,
+          "exact": 0,
+          "loss": 7,
+          "not_disclosed": 3,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 19,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 3,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 11,
+          "no": 11,
+          "unresolved": 0
+        },
+        "issues": {
+          "body_intrusion": 4,
+          "caption_truncated": 3,
+          "caption_missing_language": 6,
+          "caption_text_corruption": 5,
+          "independent_note_in_body": 3
+        },
+        "caption_visual_basis": {
+          "box": 19,
+          "none": 3
+        },
+        "complete_same_output": 11
+      },
+      "body": {
+        "retained": 11,
+        "lost": 0,
+        "recovered": 8,
+        "both_below": 3,
+        "unresolved": 0
+      },
+      "caption_visual": {
+        "retained": 8,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 10,
+        "unresolved": 0
+      },
+      "caption_text": {
+        "retained": 1,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 10,
+        "unresolved": 7
+      },
+      "link": {
+        "retained": 13,
+        "lost": 0,
+        "recovered": 6,
+        "both_below": 3,
+        "unresolved": 0
+      }
+    },
+    "rotated": {
+      "targets": 3,
+      "native": {
+        "body": {
+          "intact": 0,
+          "loss": 0,
+          "no_body": 3,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 0,
+          "loss": 3,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 3,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 0,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 3,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 3,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_truncated": 3
+        },
+        "caption_visual_basis": {
+          "box": 3
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 0,
+          "loss": 0,
+          "no_body": 3,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 0,
+          "loss": 0,
+          "not_emitted": 3,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 0,
+          "not_disclosed": 3,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 0,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 3,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 3,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {},
+        "caption_visual_basis": {
+          "none": 3
+        },
+        "complete_same_output": 0
+      },
+      "body": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 0,
+        "both_below": 3,
+        "unresolved": 0
+      },
+      "caption_visual": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 0,
+        "both_below": 3,
+        "unresolved": 0
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 0,
+        "both_below": 3,
+        "unresolved": 0
+      },
+      "link": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 0,
+        "both_below": 3,
+        "unresolved": 0
+      }
+    },
+    "bilingual": {
+      "targets": 24,
+      "native": {
+        "body": {
+          "intact": 7,
+          "loss": 5,
+          "no_body": 11,
+          "unresolved": 1
+        },
+        "caption_visual": {
+          "complete": 0,
+          "loss": 13,
+          "not_emitted": 9,
+          "unavailable": 0,
+          "unresolved": 2
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 13,
+          "not_disclosed": 9,
+          "unresolved": 2
+        },
+        "link": {
+          "correct": 11,
+          "wrong_link": 2,
+          "wrong_type": 0,
+          "unpaired": 2,
+          "not_emitted": 9,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 24,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_missing_language": 11,
+          "missing_legend_axis": 2,
+          "wrong_link": 2,
+          "caption_intrusion": 1,
+          "missing_panels": 1,
+          "missing_rows": 1
+        },
+        "caption_visual_basis": {
+          "none": 9,
+          "box": 15
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 24,
+          "loss": 0,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 8,
+          "loss": 16,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 7,
+          "exact": 0,
+          "loss": 17,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 24,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 17,
+          "no": 7,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_text_corruption": 6,
+          "duplicate": 4,
+          "caption_missing_language": 15,
+          "caption_truncated": 4,
+          "body_intrusion": 3
+        },
+        "caption_visual_basis": {
+          "box": 24
+        },
+        "complete_same_output": 7
+      },
+      "body": {
+        "retained": 7,
+        "lost": 0,
+        "recovered": 16,
+        "both_below": 0,
+        "unresolved": 1
+      },
+      "caption_visual": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 6,
+        "both_below": 16,
+        "unresolved": 2
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 5,
+        "both_below": 17,
+        "unresolved": 2
+      },
+      "link": {
+        "retained": 11,
+        "lost": 0,
+        "recovered": 13,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    },
+    "cn_en": {
+      "targets": 17,
+      "native": {
+        "body": {
+          "intact": 3,
+          "loss": 3,
+          "no_body": 10,
+          "unresolved": 1
+        },
+        "caption_visual": {
+          "complete": 0,
+          "loss": 7,
+          "not_emitted": 9,
+          "unavailable": 0,
+          "unresolved": 1
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 7,
+          "not_disclosed": 9,
+          "unresolved": 1
+        },
+        "link": {
+          "correct": 5,
+          "wrong_link": 2,
+          "wrong_type": 0,
+          "unpaired": 1,
+          "not_emitted": 9,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 17,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_missing_language": 5,
+          "missing_legend_axis": 2,
+          "wrong_link": 2,
+          "caption_intrusion": 1,
+          "missing_panels": 1
+        },
+        "caption_visual_basis": {
+          "none": 9,
+          "box": 8
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 17,
+          "loss": 0,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 3,
+          "loss": 14,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 2,
+          "exact": 0,
+          "loss": 15,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 17,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 15,
+          "no": 2,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_text_corruption": 6,
+          "duplicate": 4,
+          "caption_missing_language": 13,
+          "caption_truncated": 4,
+          "body_intrusion": 3
+        },
+        "caption_visual_basis": {
+          "box": 17
+        },
+        "complete_same_output": 2
+      },
+      "body": {
+        "retained": 3,
+        "lost": 0,
+        "recovered": 13,
+        "both_below": 0,
+        "unresolved": 1
+      },
+      "caption_visual": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 2,
+        "both_below": 14,
+        "unresolved": 1
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 1,
+        "both_below": 15,
+        "unresolved": 1
+      },
+      "link": {
+        "retained": 5,
+        "lost": 0,
+        "recovered": 12,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    },
+    "en_cn": {
+      "targets": 7,
+      "native": {
+        "body": {
+          "intact": 4,
+          "loss": 2,
+          "no_body": 1,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 0,
+          "loss": 6,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 1
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 6,
+          "not_disclosed": 0,
+          "unresolved": 1
+        },
+        "link": {
+          "correct": 6,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 1,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 7,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_missing_language": 6,
+          "missing_rows": 1
+        },
+        "caption_visual_basis": {
+          "box": 7
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 7,
+          "loss": 0,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 5,
+          "loss": 2,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 5,
+          "exact": 0,
+          "loss": 2,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 7,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 2,
+          "no": 5,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_missing_language": 2
+        },
+        "caption_visual_basis": {
+          "box": 7
+        },
+        "complete_same_output": 5
+      },
+      "body": {
+        "retained": 4,
+        "lost": 0,
+        "recovered": 3,
+        "both_below": 0,
+        "unresolved": 0
+      },
+      "caption_visual": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 2,
+        "unresolved": 1
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 2,
+        "unresolved": 1
+      },
+      "link": {
+        "retained": 6,
+        "lost": 0,
+        "recovered": 1,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    },
+    "long_table_witness": {
+      "targets": 2,
+      "native": {
+        "body": {
+          "intact": 0,
+          "loss": 2,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 1,
+          "loss": 1,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 1,
+          "exact": 0,
+          "loss": 1,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 2,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 2,
+          "no": 0,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_rows": 2,
+          "caption_missing_language": 1
+        },
+        "caption_visual_basis": {
+          "box": 2
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 2,
+          "loss": 0,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 2,
+          "loss": 0,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 2,
+          "exact": 0,
+          "loss": 0,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 2,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 1,
+          "no": 1,
+          "unresolved": 0
+        },
+        "issues": {
+          "body_intrusion": 1
+        },
+        "caption_visual_basis": {
+          "box": 2
+        },
+        "complete_same_output": 1
+      },
+      "body": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 2,
+        "both_below": 0,
+        "unresolved": 0
+      },
+      "caption_visual": {
+        "retained": 1,
+        "lost": 0,
+        "recovered": 1,
+        "both_below": 0,
+        "unresolved": 0
+      },
+      "caption_text": {
+        "retained": 1,
+        "lost": 0,
+        "recovered": 1,
+        "both_below": 0,
+        "unresolved": 0
+      },
+      "link": {
+        "retained": 2,
+        "lost": 0,
+        "recovered": 0,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    },
+    "multipanel_witness": {
+      "targets": 13,
+      "native": {
+        "body": {
+          "intact": 6,
+          "loss": 4,
+          "no_body": 2,
+          "unresolved": 1
+        },
+        "caption_visual": {
+          "complete": 4,
+          "loss": 7,
+          "not_emitted": 2,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 0,
+          "exact": 0,
+          "loss": 7,
+          "not_disclosed": 2,
+          "unresolved": 4
+        },
+        "link": {
+          "correct": 9,
+          "wrong_link": 2,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 2,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 10,
+          "no": 3,
+          "unresolved": 0
+        },
+        "issues": {
+          "caption_truncated": 4,
+          "missing_panels": 3,
+          "missing_legend_axis": 1,
+          "caption_missing_language": 1,
+          "wrong_link": 2,
+          "caption_intrusion": 1
+        },
+        "caption_visual_basis": {
+          "box": 11,
+          "none": 2
+        },
+        "complete_same_output": 0
+      },
+      "plugin": {
+        "body": {
+          "intact": 12,
+          "loss": 1,
+          "no_body": 0,
+          "unresolved": 0
+        },
+        "caption_visual": {
+          "complete": 7,
+          "loss": 6,
+          "not_emitted": 0,
+          "unavailable": 0,
+          "unresolved": 0
+        },
+        "caption_text": {
+          "no_substantive_loss": 7,
+          "exact": 0,
+          "loss": 6,
+          "not_disclosed": 0,
+          "unresolved": 0
+        },
+        "link": {
+          "correct": 13,
+          "wrong_link": 0,
+          "wrong_type": 0,
+          "unpaired": 0,
+          "not_emitted": 0,
+          "duplicate": 0,
+          "uncertain": 0
+        },
+        "serious": {
+          "yes": 7,
+          "no": 6,
+          "unresolved": 0
+        },
+        "issues": {
+          "missing_legend_axis": 1,
+          "duplicate": 4,
+          "caption_missing_language": 5,
+          "body_intrusion": 1,
+          "caption_truncated": 2
+        },
+        "caption_visual_basis": {
+          "box": 13
+        },
+        "complete_same_output": 6
+      },
+      "body": {
+        "retained": 5,
+        "lost": 1,
+        "recovered": 6,
+        "both_below": 0,
+        "unresolved": 1
+      },
+      "caption_visual": {
+        "retained": 4,
+        "lost": 0,
+        "recovered": 3,
+        "both_below": 6,
+        "unresolved": 0
+      },
+      "caption_text": {
+        "retained": 0,
+        "lost": 0,
+        "recovered": 3,
+        "both_below": 6,
+        "unresolved": 4
+      },
+      "link": {
+        "retained": 9,
+        "lost": 0,
+        "recovered": 4,
+        "both_below": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "bilingual_segments": {
+    "native": {
+      "cn_visual": {
+        "ok": 6,
+        "truncated": 0,
+        "missing": 9,
+        "off_link": 9,
+        "unresolved": 0
+      },
+      "en_visual": {
+        "ok": 5,
+        "truncated": 0,
+        "missing": 9,
+        "off_link": 10,
+        "unresolved": 0
+      },
+      "cn_text": {
+        "ok": 0,
+        "truncated": 0,
+        "corrupt": 0,
+        "missing": 9,
+        "off_link": 9,
+        "unresolved": 6
+      },
+      "en_text": {
+        "ok": 0,
+        "truncated": 0,
+        "corrupt": 0,
+        "missing": 9,
+        "off_link": 10,
+        "unresolved": 5
+      },
+      "visual_order": {
+        "cn_en": 0,
+        "en_cn": 0,
+        "not_both": 24,
+        "unresolved": 0
+      },
+      "text_order": {
+        "cn_en": 0,
+        "en_cn": 0,
+        "not_both": 24,
+        "unresolved": 0
+      },
+      "both_visual_complete_in_paper_order": 0,
+      "both_text_complete_in_paper_order": 0
+    },
+    "plugin": {
+      "cn_visual": {
+        "ok": 17,
+        "truncated": 0,
+        "missing": 6,
+        "off_link": 1,
+        "unresolved": 0
+      },
+      "en_visual": {
+        "ok": 12,
+        "truncated": 4,
+        "missing": 6,
+        "off_link": 2,
+        "unresolved": 0
+      },
+      "cn_text": {
+        "ok": 17,
+        "truncated": 1,
+        "corrupt": 0,
+        "missing": 5,
+        "off_link": 1,
+        "unresolved": 0
+      },
+      "en_text": {
+        "ok": 10,
+        "truncated": 2,
+        "corrupt": 4,
+        "missing": 6,
+        "off_link": 2,
+        "unresolved": 0
+      },
+      "visual_order": {
+        "cn_en": 4,
+        "en_cn": 5,
+        "not_both": 15,
+        "unresolved": 0
+      },
+      "text_order": {
+        "cn_en": 5,
+        "en_cn": 5,
+        "not_both": 14,
+        "unresolved": 0
+      },
+      "both_visual_complete_in_paper_order": 8,
+      "both_text_complete_in_paper_order": 7
+    }
+  }
+}

@@ -11,7 +11,7 @@ import {
   union,
   width,
 } from './geometry.js';
-import { compoundPanelBands } from './compound-panels.js';
+import { compoundPanelBands, labelledPanelTail } from './compound-panels.js';
 import { region } from './regions.js';
 import { sameColumn } from './text.js';
 import type {
@@ -22,6 +22,24 @@ import type {
   PageTextLayout,
   RuleContext,
 } from './types.js';
+
+function bandBlocked(
+  band: LocalRuleRect,
+  members: readonly Graphic[],
+  caption: Caption,
+  layout: PageTextLayout,
+): boolean {
+  // A nearer panel subcaption is not intervening document prose.
+  const passage = corridor(caption.rect, band);
+  return (
+    layout.barrierLines.some(
+      (line) =>
+        (intersects(line.rect, band) || intersects(line.rect, passage)) &&
+        !members.some((graphic) => graphic.labels.has(line)),
+    ) ||
+    layout.captions.some((other) => other !== caption && intersects(other.rect, band))
+  );
+}
 
 function proposeBand(
   caption: Caption,
@@ -110,22 +128,14 @@ function proposeBand(
   // Keep complete same-kind bands until ownership resolution. Pruning a distant panel because
   // another same-kind caption is closer would split one repeated stack into unique claims.
   const bands: (readonly Graphic[])[] = [];
+  let upperBands: readonly (readonly Graphic[])[] | undefined;
   for (const direction of [above, below]) {
-    for (const connected of compoundPanelBands(direction, unit, context)) {
-      // Test a compound band's passage against all its proved labels, not only its farthest
-      // panel's labels. A nearer panel subcaption is not intervening document prose.
+    const directionalBands = compoundPanelBands(direction, unit, context);
+    if (direction === above) upperBands = directionalBands;
+    for (const connected of directionalBands) {
       const band = boundsOf(connected, (graphic) => graphic.rect);
-      const passage = corridor(caption.rect, band);
       const nearby = connected.some((graphic) => gapY(graphic.rect, caption.rect) <= distanceLimit);
-      if (
-        nearby &&
-        !barrierLines.some(
-          (line) =>
-            (intersects(line.rect, band) || intersects(line.rect, passage)) &&
-            !connected.some((graphic) => graphic.labels.has(line)),
-        ) &&
-        !captions.some((other) => other !== caption && intersects(other.rect, band))
-      ) {
+      if (nearby && !bandBlocked(band, connected, caption, layout)) {
         bands.push(connected);
         if (connected.length > 1)
           trace?.(
@@ -148,7 +158,53 @@ function proposeBand(
     }
   }
   // Both directions, or disconnected nearby bands, are competing hypotheses. Do not guess.
-  if (bands.length === 1) return [...bands[0]!].sort((a, b) => a.index - b.index);
+  if (bands.length === 1) {
+    const anchor = bands[0]!;
+    // Supplement an existing claim, never replace it or change competing caption ownership.
+    if (
+      anchor.length === 1 &&
+      upperBands &&
+      upperBands.length > 1 &&
+      upperBands.includes(anchor) &&
+      captions.length === 1 &&
+      caption.identity.kind === 'figure' &&
+      context.profile.rules.compoundPanels.enabled
+    ) {
+      let recovered: Graphic[] | undefined;
+      for (const upper of upperBands) {
+        if (
+          upper.some((graphic) => gapY(graphic.rect, caption.rect) <= distanceLimit) ||
+          !labelledPanelTail(anchor[0]!, upper, caption.text, unit, context)
+        )
+          continue;
+        const members = [...upper, anchor[0]!];
+        const band = boundsOf(members, (graphic) => graphic.rect);
+        if (
+          bandBlocked(band, members, caption, layout) ||
+          upperBands.some(
+            (other) =>
+              other !== upper && other !== anchor &&
+              other.some((graphic) => intersects(graphic.rect, band)),
+          )
+        )
+          continue;
+        if (recovered) return [...anchor];
+        recovered = members;
+      }
+      if (recovered) {
+        trace?.(
+          'compoundPanels',
+          'accepted',
+          'labelled-centered-panel-tail',
+          boundsOf(recovered, (graphic) => graphic.rect),
+          recovered.map((graphic) => `graphic:${pageIndex}:${graphic.index}`),
+          captionId,
+        );
+        return recovered.sort((a, b) => a.index - b.index);
+      }
+    }
+    return [...anchor].sort((a, b) => a.index - b.index);
+  }
   trace?.(
     'captionAssociation',
     bands.length > 1 ? 'ambiguous' : 'rejected',
@@ -177,6 +233,7 @@ function bodyEvidence(
   const table = caption.identity.kind === 'table';
   const maxFontSize = unit * (table ? 1.4 : maxFontSizeEm);
   const margin = unit * (table ? 0.8 : maxGapEm);
+  const ruleBounds = table ? graphic.ruleBounds : undefined;
   const labels: string[] = [];
   let rect = graphic.rect;
   for (const line of lines) {
@@ -184,7 +241,9 @@ function bodyEvidence(
       captionLines.has(line) ||
       ((barriers.has(line) || (!table && !enabled)) && !graphic.labels.has(line)) ||
       line.fontSize > maxFontSize ||
-      !contains(graphic.rect, line.rect, margin)
+      !contains(graphic.rect, line.rect, margin) ||
+      // The nearby-text fallback must not grow a sealed table into a footer or loose title.
+      (ruleBounds && !contains(ruleBounds, line.rect) && !graphic.labels.has(line))
     )
       continue;
     const expanded = union(rect, line.rect);

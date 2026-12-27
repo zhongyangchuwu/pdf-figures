@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "modelSha256": "6c25a56caf796a074e26def15eea9018686836155fd9e15e5e0950e9c08a4cac",
+  "originalScoreSealSha256": "036652bd7818c2a4f59971ea690a55030971b857cdbc5f11b394bf96c5336a35",
+  "subsetSha256": "b7f1e4a5e75446b1ce7748a7edd28db43eed5adfb1d6697920702ca35748e471",
+  "labelsSha256": "900e46688fe9ec20084234bed2097c46faebd370c2e3712087b448faed376ac3",
+  "judgeSealSha256": "a09ee91ca506098e0ca007568324fb41ad52490e89c4387d808a480d534745b0",
+  "judgeMetricsSha256": "c2f208ea7218f3218438ef8d55a3a98d5dd844647136f98e9336f6b299acf99f",
+  "nativeGeometrySha256": "5295360dfd6429817afe33c8126e9a1870c86cc0f121f299aa0e3c5fbe549bd2",
+  "nativeV2ComparisonSha256": "d896b4d48b1b7bddc17d8d0264a1dfd9e8bb4923312cf2e59f79affdd4012edc",
+  "pluginFirstGeometrySha256": "0840de78e3b027d46c17496a74c403374fa596d645fd70fa5fe9b9eec405a272",
+  "paperPacketsRun": "1c73da2ad6386f7e598340128f23b88b98f9df516e854143c73d09ce5cd66f8e",
+  "paperPacketsSha256": "8b88eab894d0966ea5c35209e436fa2f12d23c533709631ebf135cf7bce095dd",
+  "counts": {
+    "papers": 17,
+    "physicalPages": 355,
+    "scoredPages": 33,
+    "targets": 47,
+    "figures": 25,
+    "tables": 22,
+    "complex": 22,
+    "sideways": 3,
+    "bilingualReference": 24,
+    "negativePages": 3,
+    "multiPanelWitness": 7,
+    "multiColumnWitness": 3,
+    "oldNativePairs50": 9
+  }
+}

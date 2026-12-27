@@ -84,6 +84,9 @@ function textMayBeVisible(
   return false;
 }
 
+const DEFAULT_ASCENT = 0.8;
+const DEFAULT_DESCENT = -0.2;
+
 /** Project PDF.js font metrics and text transforms without applying the display viewport or rotation. */
 function projectText(value: unknown, fontClips: FontClips): readonly LocalFigureText[] {
   const content = record(value);
@@ -102,8 +105,19 @@ function projectText(value: unknown, fontClips: FontClips): readonly LocalFigure
     if (fontSize <= 0 || horizontal <= 0 || width <= 0) continue;
     const font = String(item.fontName);
     const style = record(styles?.[font]);
-    const ascent = typeof style?.ascent === 'number' ? style.ascent : 0.8;
-    const descent = typeof style?.descent === 'number' ? style.descent : -0.2;
+    let ascent =
+      typeof style?.ascent === 'number' && Number.isFinite(style.ascent)
+        ? style.ascent
+        : DEFAULT_ASCENT;
+    let descent =
+      typeof style?.descent === 'number' && Number.isFinite(style.descent)
+        ? style.descent
+        : DEFAULT_DESCENT;
+    // Finite endpoints still need to describe a nonempty, ordered interval.
+    if (ascent <= descent) {
+      ascent = DEFAULT_ASCENT;
+      descent = DEFAULT_DESCENT;
+    }
     const basis: Matrix = [
       matrix[0]! / horizontal,
       matrix[1]! / horizontal,

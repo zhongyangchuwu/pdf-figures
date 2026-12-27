@@ -2,6 +2,46 @@
 
 The benchmark measures whether an extractor locates a figure or table **and associates it with the correct caption**. A text search can find a caption without finding the chart, and an image extractor can recover an embedded bitmap without the surrounding vector panels, legends, or labels.
 
+The v4.3.0 results below use different references and protocols. Do not add their denominators or treat them as a single independent test set. The historical model-free comparisons and replay commands remain below.
+
+## v4.3.0 results and scope
+
+| Scope | Evidence and result | Limit |
+| --- | --- | --- |
+| Dev47 | Paired geometry recall: **47/47** at IoU 0.50, **39/47** at 0.75. | Development regression; not a held-out estimate. |
+| Dev30 | **16/16** substantive figure/table pairs pass real-crop review; 17 figure/table negative pages have no emissions. | No same-protocol frozen IoU truth; crop windows are not geometric ground truth. |
+| Blind-1 | **143/148** paired at IoU 0.50, **131/148** at 0.75; 62 papers, 2,672 inferred pages. | Previously used for diagnosis; this is a regression check, not a fresh holdout. |
+| Blind-2 | **v4.1 only**, not v4.3: primary result **N/A**; sealed auxiliary geometry **6/6** at both thresholds; full agent-annotated census geometry **37/42** at 0.50, **30/42** at 0.75. | Three Chinese papers, 38 pages. No public or human-verified paired boxes for the primary protocol. Auxiliary and census references are not human-reviewed; the six auxiliary targets are included in the census, not additional targets. |
+| Modern | Nine CC BY 4.0 papers, 184 pages: **27/27** multi-panel parent crops, **87/87** component coverage, **0/11** author-portrait false positives; split-candidate replay **25/27** parents and **87/87** structured components. | A targeted set of 63 cases, not whole-document recall. Split-candidate replay uses annotated tiles and isolates grouping; it is not end-to-end detection. |
+
+For Dev47, Blind-1 and Blind-2, paired matching requires a prediction of the same kind on the same page whose body and caption boxes both meet the stated IoU threshold for the same reference, using one-to-one matching. A correct caption alone is insufficient. Geometric overlap does not guarantee an intact crop, and precision on selected reference and negative pages is not whole-document precision. Dev30 instead checks the actual crops for usable bodies and captions, including required panels and units. The modern set uses its own coverage and precision criteria, not the IoU paired protocol. See the [scorer](zotero-figure/score/score.mjs) and [modern criteria](detection-v42/modern.mjs).
+
+These sets do not establish performance on OCR, cell extraction, all PDF layouts, or a new independent population. A missed panel, clipped label, incorrect link, unwanted prose or a continuation on another page can matter even when an overlap score passes.
+
+## Verify frozen local evidence
+
+From the repository root, the following read-only archive check uses the existing inventory; do not modify, regenerate or re-freeze the archived inputs:
+
+```sh
+sha256sum --quiet -c build/v42/baseline/frozen-archives.sha256
+```
+
+In the original Linux release workspace with Bubblewrap installed, use the pinned Node 26.15.1 binary with the original compiled tree, dependencies, model, archives, browser package, receipts and private review evidence present:
+
+```sh
+npm run v43:verify
+```
+
+The verification re-scores frozen outputs and checks package and audit evidence without re-running blind inference. It fingerprints the runtime binary and compiled tree, so another Node installation or a fresh checkout alone is not equivalent. The local report is `build/v4.3-audit/index.html`. A reproducible measurement can still fail a detection threshold.
+
+Evaluation corpora and experiment archives stay local. The repository provides anonymous [benchmark statistics](adoption/README.md), [scoring tools](../docs/lab.md) and [source manifests](history/). These do not replace the original evidence required by the frozen verifier.
+
+For the older v4.1 audit, `npm run v41:verify` checks the original local workspace and does not run inference. The historical crop judge uses Poppler; v4 extraction and browser inference do not require it.
+
+## Historical model-free benchmark
+
+The commands below run the conference-paper regression suite. See [Dev123 results and offline replay](adoption/README.md) for the 123-paper engine comparison, or the [Zotero Figure head-to-head](zotero-figure/README.md) for a real Zotero run on the same complete-page slice. These use seen data. The [research notes](research/README.md) explain experiments separate from the shipped extractor.
+
 ## Run locally
 
 Use Node.js 24 or newer. Run these commands from the repository root:

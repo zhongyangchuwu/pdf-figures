@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PairLearn Mine page v1",
+  "type": "object",
+  "required": ["page_sha", "group", "source", "split", "width", "height", "image_member", "objects", "groups", "audit"],
+  "properties": {
+    "page_sha": { "$ref": "#/$defs/sha" },
+    "group": { "type": "string", "pattern": "^g[0-9]{6}$" },
+    "source": { "type": "string", "pattern": "^s[0-9]{4}$" },
+    "split": { "enum": ["train", "val"] },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "image_member": { "type": "string", "pattern": "^images/[0-9]{6}\\.png$" },
+    "objects": { "type": "array", "items": { "$ref": "#/$defs/object" } },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "gt", "candidates"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "gt": { "$ref": "#/$defs/pair" },
+          "candidates": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/candidate" } }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": ["allowed_id", "original_page_sha", "source", "license", "doi", "original_path", "relations", "unlinked_boxes"],
+      "properties": {
+        "allowed_id": { "type": "string", "minLength": 1 },
+        "original_page_sha": { "$ref": "#/$defs/sha" },
+        "annotation_sha256": { "$ref": "#/$defs/sha" },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "method"],
+            "properties": {
+              "method": { "enum": ["jats_pdf_geometry", "sci_parent_id", "reviewed_hans_unique_adjacency"] }
+            }
+          }
+        },
+        "unlinked_boxes": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "object": {
+      "type": "object",
+      "required": ["box", "kind", "source"],
+      "properties": {
+        "box": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0 } },
+        "kind": { "enum": ["figure", "table", "figure_caption", "table_caption", "caption"] },
+        "source": { "enum": ["approved_gt", "teacher", "raster_union", "ink_gutter_cut", "ink_band_cut"] },
+        "detection_index": { "type": "integer", "minimum": 0 },
+        "detection_score": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "body": { "allOf": [{ "$ref": "#/$defs/object" }, { "properties": { "kind": { "enum": ["figure", "table"] } } }] },
+    "caption": { "allOf": [{ "$ref": "#/$defs/object" }, { "properties": { "kind": { "const": "caption" } } }] },
+    "pair": {
+      "type": "object",
+      "required": ["body", "caption"],
+      "properties": { "body": { "$ref": "#/$defs/body" }, "caption": { "$ref": "#/$defs/caption" } }
+    },
+    "candidate": {
+      "allOf": [
+        { "$ref": "#/$defs/pair" },
+        {
+          "required": ["label", "family", "origin"],
+          "properties": {
+            "label": { "type": "integer", "enum": [0, 1] },
+            "family": { "enum": ["exact", "detector_full", "figure_partial", "neighbor_merge", "caption_fragment", "table_head", "table_tail", "caption_swap"] },
+            "origin": { "enum": ["approved_exact", "teacher_pair", "teacher_body", "teacher_caption", "same_page_swap", "raster_synthetic"] }
+          }
+        }
+      ]
+    }
+  }
+}
